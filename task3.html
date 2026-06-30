@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Slider</title>
+    <style>
+        body{
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.slider img{
+    width: 1000px;
+    height: 500px;
+    border-radius: 10px;
+    margin: 20px;
+}
+    </style>
+</head>
+<body>
+
+    <div class="slider">
+        <img id="image" src="https://picsum.photos/id/1015/500/300" alt="">
+    </div>
+    <button id="nxt">Next</button>
+
+    <script>
+let images = [
+    "https://picsum.photos/id/1015/500/300",
+    "https://picsum.photos/id/1025/500/300",
+    "https://picsum.photos/id/1035/500/300"
+];
+
+let index = 0;
+
+let image = document.getElementById("image");
+let nxt=document.querySelector("#nxt");
+let interval
+
+nxt.addEventListener("click",()=>{
+interval=setInterval(() => {
+    index++;
+
+    if (index == images.length) {
+        index = 0;
+    }
+
+    image.src = images[index];
+    }, 2000);
+
+});
+    </script>
+
+</body>
+</html>
